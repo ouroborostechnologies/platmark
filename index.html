@@ -149,14 +149,7 @@
         document.documentElement.dataset.theme = theme;
         toggle.setAttribute("aria-pressed", theme === "dark");
         for (const scene of document.querySelectorAll(".scene")) {
-          const image = `images/backgrounds/${scene.dataset.scene}-${theme}`;
-          const background = scene.querySelector(".background");
-          // A background covers its scene plus the slack and both fades, 136vh tall, so a 16:9 image
-          // is drawn at least 242vh wide even where the window is narrower.
-          background.sizes = "max(100vw, 242vh)";
-          background.srcset = [1920, 2560, 3840, 5120]
-            .map((width) => `${image}-${width}.webp ${width}w`)
-            .join(", ");
+          scene.querySelector(".background").src = `images/backgrounds/${scene.dataset.scene}-${theme}.webp`;
         }
       }
 

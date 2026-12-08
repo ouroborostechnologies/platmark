@@ -176,7 +176,7 @@ h1, h2, p { margin: 0; }
   height: max(40px, min(5cqmin, 4cqh));
 }
 
-/* The device fits inside this area: below the band, and resting on its bottom edge, which leaves
+/* The device is centred in this area: below the band, and short of the bottom by enough to leave
    room underneath for the plate. The hero's text measures it too: on wide screens it starts level
    with the device. */
 .hero .band,
@@ -194,8 +194,8 @@ h1, h2, p { margin: 0; }
 .device {
   position: absolute;
   left: calc(var(--area-left) + var(--area-width) / 2);
-  top: calc(var(--area-top) + var(--area-height));
-  translate: -50% -100%;
+  top: calc(var(--area-top) + var(--area-height) / 2);
+  translate: -50% -50%;
   width: min(var(--area-width), var(--area-height) * var(--aspect));
   aspect-ratio: var(--aspect);
   transition: opacity 0.4s ease;
@@ -243,10 +243,6 @@ h1, h2, p { margin: 0; }
     margin-top: 1.8cqmin;
   }
   .download img { height: max(40px, 5cqmin); }
-  .device {
-    top: calc(var(--area-top) + var(--area-height) / 2);
-    translate: -50% -50%;
-  }
 }
 .bezel,
 .bezel-shadow {
