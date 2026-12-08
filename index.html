@@ -7,10 +7,18 @@
   <meta name="description" content="A map app for iPhone, iPad and Mac. Explore historical imagery, overlay data layers, draw and measure paths and areas, align old maps, and import and export GIS files.">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="home.css">
+  <script>
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
 </head>
 <body>
 
 <main>
+  <button class="theme-toggle" aria-label="Dark backgrounds" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.75v2.5M12 19.75v2.5M1.75 12h2.5M19.75 12h2.5M4.75 4.75l1.77 1.77M17.48 17.48l1.77 1.77M4.75 19.25l1.77-1.77M17.48 6.52l1.77-1.77"/></svg>
+  </button>
+
   <div class="story">
     <div class="pin">
       <div class="stage">
@@ -76,8 +84,8 @@
       </div>
     </div>
 
-    <section class="scene hero" data-scene="canyonlands" style="--ink: #3B241C; --subtitle-ink: #8A7168">
-      <img class="background" src="images/backgrounds/canyonlands.webp" alt="">
+    <section class="scene hero" data-scene="canyonlands" style="--light-ink: #3B241C; --light-subtitle-ink: #8A7168; --dark-ink: #F3E6DE; --dark-subtitle-ink: #C4B5AD">
+      <img class="background" alt="">
       <div class="band">
         <h1>Platmark</h1>
         <h2>The map app for explorers</h2>
@@ -89,49 +97,81 @@
         </div>
       </div>
     </section>
-    <section class="scene" data-scene="area-51" style="--ink: #2E2A33; --subtitle-ink: #8C8892">
-      <img class="background" src="images/backgrounds/area-51.webp" alt="">
+    <section class="scene" data-scene="area-51" style="--light-ink: #2E2A33; --light-subtitle-ink: #8C8892; --dark-ink: #EEEBF2; --dark-subtitle-ink: #BDB9C4">
+      <img class="background" alt="">
       <div class="band">
         <h2>Explore decades of aerial imagery</h2>
         <p>from public sources including USGS, USDA, NASA, and NOAA.</p>
       </div>
     </section>
-    <section class="scene" data-scene="kennedy-space-center" style="--ink: #2A2A1C; --subtitle-ink: #8C8B7E">
-      <img class="background" src="images/backgrounds/kennedy-space-center.webp" alt="">
+    <section class="scene" data-scene="kennedy-space-center" style="--light-ink: #2A2A1C; --light-subtitle-ink: #8C8B7E; --dark-ink: #EFEFE2; --dark-subtitle-ink: #BEBDB0">
+      <img class="background" alt="">
       <div class="band">
         <h2>Render dozens of data layers</h2>
         <p>including geology, hydrology, topography, boundaries, and more.</p>
       </div>
     </section>
-    <section class="scene" data-scene="bikini-atoll" style="--ink: #1F3A45; --subtitle-ink: #7E929B">
-      <img class="background" src="images/backgrounds/bikini-atoll.webp" alt="">
+    <section class="scene" data-scene="bikini-atoll" style="--light-ink: #1F3A45; --light-subtitle-ink: #7E929B; --dark-ink: #E3EFF3; --dark-subtitle-ink: #B3C4CC">
+      <img class="background" alt="">
       <div class="band">
         <h2>Plot and measure paths and polygons</h2>
         <p>Distance, area, and perimeter in metric or imperial.</p>
       </div>
     </section>
-    <section class="scene" data-scene="glidden" style="--ink: #1E2F36; --subtitle-ink: #808F95">
-      <img class="background" src="images/backgrounds/glidden.webp" alt="">
+    <section class="scene" data-scene="glidden" style="--light-ink: #1E2F36; --light-subtitle-ink: #808F95; --dark-ink: #E4EEF1; --dark-subtitle-ink: #B9C5CA">
+      <img class="background" alt="">
       <div class="band">
         <h2>Add custom overlay images</h2>
         <p>and snap them into place with auto-alignment tools.</p>
       </div>
     </section>
-    <section class="scene" data-scene="badlands" style="--ink: #3A2E24; --subtitle-ink: #94897E">
-      <img class="background" src="images/backgrounds/badlands.webp" alt="">
+    <section class="scene" data-scene="badlands" style="--light-ink: #3A2E24; --light-subtitle-ink: #94897E; --dark-ink: #F2EAE2; --dark-subtitle-ink: #CCC2B8">
+      <img class="background" alt="">
       <div class="band">
         <h2>Mark and label points of interest</h2>
         <p>Attach photos, notes, and files.</p>
       </div>
     </section>
-    <section class="scene" data-scene="kilauea" style="--ink: #1A1E21; --subtitle-ink: #83898D">
-      <img class="background" src="images/backgrounds/kilauea.webp" alt="">
+    <section class="scene" data-scene="kilauea" style="--light-ink: #1A1E21; --light-subtitle-ink: #83898D; --dark-ink: #ECEFF1; --dark-subtitle-ink: #C0C6CA">
+      <img class="background" alt="">
       <div class="band">
         <h2>Import and export common GIS file formats</h2>
         <p>including GeoJSON, KML, GPX, CSV, and more.</p>
       </div>
     </section>
   </div>
+  <!-- Inline and right after the scenes, so each background loads once, in the theme set above. -->
+  <script>
+    (() => {
+      const toggle = document.querySelector(".theme-toggle");
+
+      function show(theme) {
+        document.documentElement.dataset.theme = theme;
+        toggle.setAttribute("aria-pressed", theme === "dark");
+        for (const scene of document.querySelectorAll(".scene")) {
+          const image = `images/backgrounds/${scene.dataset.scene}-${theme}`;
+          const background = scene.querySelector(".background");
+          // A background covers its scene plus the slack and both fades, 136vh tall, so a 16:9 image
+          // is drawn at least 242vh wide even where the window is narrower.
+          background.sizes = "max(100vw, 242vh)";
+          background.srcset = [1920, 2560, 3840, 5120]
+            .map((width) => `${image}-${width}.webp ${width}w`)
+            .join(", ");
+        }
+      }
+
+      show(document.documentElement.dataset.theme);
+      toggle.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        if (!document.startViewTransition) return show(theme);
+        // The fade starts once the new backgrounds are ready, so it never fades through an empty scene.
+        document.startViewTransition(() => {
+          show(theme);
+          return Promise.all([...document.querySelectorAll(".background")].map((img) => img.decode()));
+        });
+      });
+    })();
+  </script>
 
   <section class="more">
     <h2>And so much more</h2>

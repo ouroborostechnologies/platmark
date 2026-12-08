@@ -10,6 +10,20 @@
   --aspect: 0.49;
   --edge: clamp(20px, 6vw, 88px);
   --system: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --card: rgb(255 255 255 / 0.6);
+  --card-shadow: 0 1px 2px rgb(46 42 51 / 0.06), 0 12px 32px -12px rgb(46 42 51 / 0.18);
+  --control: rgb(255 255 255 / 0.55);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17141F;
+  --ink: #ECE8F4;
+  --muted: #A9A2BC;
+  --accent: #A796C9;
+  --rule: rgb(236 232 244 / 0.12);
+  --card: rgb(255 255 255 / 0.06);
+  --card-shadow: none;
+  --control: rgb(255 255 255 / 0.14);
 }
 
 * { box-sizing: border-box; }
@@ -25,6 +39,38 @@ body {
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 h1, h2, p { margin: 0; }
+
+.theme-toggle {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--control);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.theme-toggle .moon { stroke: none; }
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
 
 /* ---------- The story: six scenes scroll past one pinned device ---------- */
 
@@ -44,11 +90,17 @@ h1, h2, p { margin: 0; }
 }
 
 .scene {
+  --ink: var(--light-ink);
+  --subtitle-ink: var(--light-subtitle-ink);
   --fade: 14svh;
   --slack: 8svh;
   position: relative;
   height: 100svh;
   container-type: size;
+}
+[data-theme="dark"] .scene {
+  --ink: var(--dark-ink);
+  --subtitle-ink: var(--dark-subtitle-ink);
 }
 .scene + .scene { margin-top: calc(var(--fade) + var(--slack)); }
 /* Each background reaches past its scene by half the slack and the whole fade, and fades in over
@@ -351,8 +403,8 @@ h1, h2, p { margin: 0; }
 .more li {
   padding: 24px 22px 26px;
   border-radius: 22px;
-  background: rgb(255 255 255 / 0.6);
-  box-shadow: 0 1px 2px rgb(46 42 51 / 0.06), 0 12px 32px -12px rgb(46 42 51 / 0.18);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
 .more svg {
   display: block;
